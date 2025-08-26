@@ -1,0 +1,26 @@
+<h1 class="form-title">📅 Formulário de Reserva</h1>
+<form action="/reserva/add" method="POST" class="reserva-form" novalidate>
+  <div class="form-group">
+    <label for="nome">👤 Nome:</label>
+    <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+  </div>
+  <div class="form-group">
+    <label for="telefone">📞 Telefone:</label>
+    <input type="tel" id="telefone" name="telefone" placeholder="(99) 99999-9999" pattern="\(?\d{2}\)?\s?\d{4,5}-?\d{4}" required />
+  </div>
+  <div class="form-row">
+    <div class="form-group small">
+      <label for="data">📆 Data:</label>
+      <input type="date" id="data" name="data" required />
+    </div>
+    <div class="form-group small">
+      <label for="hora">⏰ Hora:</label>
+      <input type="time" id="hora" name="hora" required />
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="pessoas">👥 Número de pessoas:</label>
+    <input type="number" id="pessoas" name="pessoas" min="1" max="20" placeholder="1" required />
+  </div>
+  <button type="submit" class="btn-submit">Enviar Reserva</button>
+</form>

@@ -1,0 +1,31 @@
+<h1>Lista de Produtos</h1>
+
+{{#if produtos.length}}
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Preço</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each produtos}}
+    <tr>
+      <td>{{nome}}</td>
+      <td>R$ {{preco}}</td>
+      <td>
+        <a href="/produtos/edit/{{id}}">Editar</a> |
+        <form action="/produtos/delete/{{id}}" method="POST" style="display:inline;">
+          <button type="submit" onclick="return confirm('Confirma a exclusão deste produto?');">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{else}}
+<p>Nenhum produto cadastrado.</p>
+{{/if}}
+
+<p><a href="/produtos/new">Adicionar Novo Produto</a></p>

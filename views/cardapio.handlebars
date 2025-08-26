@@ -1,0 +1,37 @@
+<h1>🍽️ Cardápio do Restaurante</h1>
+
+<p style="text-align: right;">
+  <a href="/cardapio/new">
+    <button>➕ Adicionar Produto</button>
+  </a>
+</p>
+
+{{#if produtos.length}}
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each produtos}}
+        <tr>
+          <td>{{nome}}</td>
+          <td>{{descricao}}</td>
+          <td>R$ {{preco}}</td>
+          <td>
+            <a href="/cardapio/edit/{{id}}">Editar</a> |
+            <form action="/cardapio/delete/{{id}}" method="POST" style="display:inline;">
+              <button onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>O cardápio ainda está vazio. Comece adicionando um novo item.</p>
+{{/if}}
